@@ -1,0 +1,42 @@
+{
+  "contacts": [
+    {
+      "id": "dev-1776861714250",
+      "name": "haseeb",
+      "role": "developer",
+      "company": "dc ac",
+      "category": "Developers",
+      "emails": [
+        "hseeb@gmail.com"
+      ],
+      "phones": [
+        "033312312312312"
+      ],
+      "tags": [
+        "node specialist"
+      ],
+      "note": "veryyy opppkaksagag",
+      "avatar": "H",
+      "added": "2026-04-22"
+    },
+    {
+      "id": "vip-1776861795588",
+      "name": "hello",
+      "role": "hi",
+      "company": "hi",
+      "category": "Important",
+      "emails": [
+        "hi"
+      ],
+      "phones": [
+        "01523131"
+      ],
+      "tags": [
+        "1414"
+      ],
+      "note": "141414",
+      "avatar": "H",
+      "added": "2026-04-22"
+    }
+  ]
+}

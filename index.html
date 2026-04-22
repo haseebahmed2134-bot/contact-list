@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Manager Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <div id="loginPage" class="fixed inset-0 bg-slate-900 flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-xl w-80 shadow-2xl">
+            <h2 class="text-xl font-bold mb-4 text-center">Login</h2>
+            <input id="u" type="text" placeholder="Username" class="w-full mb-3 p-2 border rounded">
+            <input id="p" type="password" placeholder="Password" class="w-full mb-4 p-2 border rounded">
+            <button onclick="login()" class="w-full bg-blue-600 text-white py-2 rounded font-bold">Login</button>
+        </div>
+    </div>
+
+    <div id="mainApp" class="hidden p-8">
+        <div class="flex justify-between mb-8">
+            <h1 id="welcome" class="text-2xl font-bold">Welcome</h1>
+            <button onclick="document.getElementById('modal').classList.remove('hidden')" class="bg-green-600 text-white px-4 py-2 rounded">+ Add Contact</button>
+        </div>
+        <div id="vipList" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"></div>
+        <div class="bg-white rounded shadow p-4"><table class="w-full text-left"><tbody id="table"></tbody></table></div>
+    </div>
+
+    <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+        <div class="bg-white p-6 rounded-lg w-80">
+            <input id="n" placeholder="Name" class="w-full mb-2 p-2 border rounded">
+            <select id="c" class="w-full mb-2 p-2 border rounded"><option value="Important">Important</option><option value="Other">Other</option></select>
+            <input id="ph" placeholder="Phone" class="w-full mb-4 p-2 border rounded">
+            <button onclick="save()" class="w-full bg-blue-600 text-white py-2 rounded">Save</button>
+        </div>
+    </div>
+
+    <script>
+        let user = null;
+        async function login() {
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username: u.value, password: p.value})
+            });
+            const data = await res.json();
+            if(data.success) {
+                user = data.username;
+                loginPage.classList.add('hidden');
+                mainApp.classList.remove('hidden');
+                welcome.innerText = "Dashboard: " + user;
+                load();
+            } else { alert(data.message); }
+        }
+
+        async function load() {
+            const res = await fetch('/api/contacts/' + user);
+            const data = await res.json();
+            table.innerHTML = ''; vipList.innerHTML = '';
+            data.contacts.forEach(c => {
+                if(c.category === 'Important') {
+                    vipList.innerHTML += `<div class="bg-slate-800 text-white p-4 rounded-xl border-l-4 border-yellow-500 font-bold">${c.name}<br><span class="text-yellow-400">${c.phone}</span></div>`;
+                } else {
+                    table.innerHTML += `<tr class="border-b"><td class="p-3 font-bold">${c.name}</td><td class="p-3">${c.phone}</td></tr>`;
+                }
+            });
+        }
+
+        async function save() {
+            await fetch('/api/contacts/' + user, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({name: n.value, category: c.value, phone: ph.value})
+            });
+            modal.classList.add('hidden');
+            load();
+        }
+    </script>
+</body>
+</html>

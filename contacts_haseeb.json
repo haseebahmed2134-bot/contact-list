@@ -1,0 +1,32 @@
+{
+  "contacts": [
+    {
+      "id": "cnt-1776862717733",
+      "name": "haseeb",
+      "category": "Other",
+      "phone": "031231415",
+      "added": "2026-04-22"
+    },
+    {
+      "id": "cnt-1776862730215",
+      "name": "haseeb123",
+      "category": "Important",
+      "phone": "031231415",
+      "added": "2026-04-22"
+    },
+    {
+      "id": "cnt-1776862737851",
+      "name": "haseeb123",
+      "category": "Important",
+      "phone": "031231415",
+      "added": "2026-04-22"
+    },
+    {
+      "id": "cnt-1776862767202",
+      "name": "haseeb123",
+      "category": "Important",
+      "phone": "031231415",
+      "added": "2026-04-22"
+    }
+  ]
+}
